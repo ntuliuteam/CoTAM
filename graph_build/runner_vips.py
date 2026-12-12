@@ -43,7 +43,7 @@ def wait_for_port(host, port, timeout=300):
     print(f"? Port {port} did not open within {timeout} seconds.")
     return False
 
-def run_gem5_simulation(rcs_script, output_dir="/data/guochu/gem5/graph_build_journal/4c/vips"):  
+def run_gem5_simulation(rcs_script, output_dir="/data/guochu/gem5/graph_build_journal/16c/vips"):  
 #def run_gem5_simulation(rcs_script, output_dir="/data/guochu/gem5/3paper/16c/coherence-aware/refined/dedup/test"): 
     """
     Run the gem5 simulation with the given rcS script.
@@ -62,8 +62,8 @@ def run_gem5_simulation(rcs_script, output_dir="/data/guochu/gem5/graph_build_jo
         f"--kernel=/home/guochu/gem5/parsec_full_system_images/binaries/x86_64-vmlinux-2.6.28.4-smp "
         f"--disk=/home/guochu/gem5/parsec_full_system_images/disks/x86root-parsec.img "
         f"--script={rcs_script} "
-        f"--network=garnet --num-cpus=4 --num-dirs=4 --ruby --num-l2caches=4 "
-        f"--topology=Mesh_XY --mesh-rows=2 '" 
+        f"--network=garnet --num-cpus=16 --num-dirs=16 --ruby --num-l2caches=16 "
+        f"--topology=Mesh_XY --mesh-rows=4 '" 
     )
 
     print(f"?? Running gem5 with command:\n{os_command}")
@@ -111,17 +111,17 @@ def ICN_env(rcs_script):
     sim_process.wait()
 
     # Extract statistics (modify this path as needed)
-    stats_file = "/data/guochu/gem5/graph_build_journal/64c/vips/stats.txt"
-    #stats_file = "/data/guochu/gem5/3paper/16c/coherence-aware/refined/dedup/test/stats.txt"
+    stats_file = "/data/guochu/gem5/graph_build_journal/16c/vips/stats.txt"
+   
 
     # Wait until the stats file is stable
     while not os.path.exists(stats_file) or not is_file_stable(stats_file):
         print(f"? Waiting for {stats_file} to be stable...")
         time.sleep(30)
-    #output_file = "/data/guochu/gem5/3paper/4c_routing/vips/network_stats.txt"
     
     
-    #dicts = parse_stats(stats_file,num_cores=4)
+    
+    #dicts = parse_stats(stats_file,num_cores=16)
     #write_dicts_to_file(dicts, output_file)
     # After collecting stats, terminate the simulation
     terminate_simulation(sim_process)
