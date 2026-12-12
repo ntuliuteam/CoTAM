@@ -26,25 +26,19 @@ from extract_network_stats import parse_performance_stats, save_performance_to_c
 MAX_ITERATIONS = 20
 CONVERGENCE_THRESHOLD = 0.05
 
-#parse_stats_path = "/data/guochu/gem5/3paper/16c/coherence-aware/add_NoC_metrcis/vips/stats.txt"
-#CSV_OUTPUT_PATH = "/home/guochu/gem5/output/task_mapping/Tables/16c/coherence-aware/add_NoC_metrcis/vips"
 
-#parse_stats_path = "/data/guochu/gem5/4paper/36c/vips/stats.txt"
-#CSV_OUTPUT_PATH = "/home/guochu/gem5/output/graph_build/Tables/36c/vips"
-
-parse_stats_path = "/data/guochu/gem5/graph_build_journal/4c/vips/stats.txt"
-CSV_OUTPUT_PATH = "/home/guochu/gem5/output/graph_build/journal/Tables/4c/vips"
+parse_stats_path = "/data/guochu/gem5/graph_build_journal/16c/vips/stats.txt"
+CSV_OUTPUT_PATH = "/home/guochu/gem5/output/graph_build/journal/Tables/16c/vips"
 os.makedirs(CSV_OUTPUT_PATH, exist_ok=True)
 
-#PERFORMANCE_OUTPUT_DIR = "/home/guochu/gem5/output/task_mapping/Tables/16c/coherence-aware/add_NoC_metrcis/vips"
-#PERFORMANCE_OUTPUT_DIR = "/home/guochu/gem5/output/graph_build/Tables/36c/vips"
-PERFORMANCE_OUTPUT_DIR = "/home/guochu/gem5/output/graph_build/journal/Tables/4c/vips"
+
+PERFORMANCE_OUTPUT_DIR = "/home/guochu/gem5/output/graph_build/journal/Tables/16c/vips"
 os.makedirs(PERFORMANCE_OUTPUT_DIR, exist_ok=True)
 
-json_output_DIR = "/home/guochu/gem5/output/graph_build/journal/Tables/4c/vips"
+json_output_DIR = "/home/guochu/gem5/output/graph_build/journal/Tables/16c/vips"
 os.makedirs(json_output_DIR, exist_ok=True)
 
-num_cores = 4
+num_cores = 16
 num_tasks = 36
 
 """
@@ -395,9 +389,8 @@ def main():
 
 
     # Finally plot
-    #parse_stats(parse_stats_path, num_cores, output_file="/home/guochu/gem5/output/task_mapping/Tables/16c/coherence-aware/add_NoC_metrcis/vips/coherence_metrics.txt")
-    #parse_stats(parse_stats_path, num_cores, output_file="/home/guochu/gem5/output/graph_build/Tables/36c/vips/coherence_metrics.txt")
-    parse_stats(parse_stats_path, num_cores, output_file="/home/guochu/gem5/output/graph_build/journal/Tables/4c/vips/coherence_metrics.txt")
+
+    parse_stats(parse_stats_path, num_cores, output_file="/home/guochu/gem5/output/graph_build/journal/Tables/16c/vips/coherence_metrics.txt")
     #plot_optimization_progress(iteration_stats, 'task_mapping_progress.jpg')
 
 if __name__ == "__main__":
