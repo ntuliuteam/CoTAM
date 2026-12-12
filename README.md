@@ -9,8 +9,17 @@ A runtime-driven task graph modeling framework that leverages cache coherence be
 #How to use it
 -------------------------------------------------------------------------------------------------------------
 
-NA
+CoTAM is implemented and executed within the gem5 environment. Therefore, the entire graph_build directory must be placed under gem5/configs/ before execution.
 
+To run CoTAM, navigate to the graph_build directory and execute:
+
+python graph_build.py
+
+The script can then be executed directly within the gem5 environment.
+
+If you want CoTAM to collect both cache-coherence information and network information, CCTA must be installed and configured in advance.
+
+CCTA is a gem5-based tool for capturing and analyzing cache-coherence traffic. Please refer to the https://github.com/ntuliuteam/CCTA  for installation instructions and setup details.
 
 
 #Results
