@@ -3,7 +3,7 @@
 A runtime-driven task graph modeling framework that leverages cache coherence behavior to automatically infer implicit dependencies between tasks in realistic multicore applications. By integrating runtime coherence profiling, metric weighting, and dependency scoring, CoTAM generates coherence-aware task graphs that capture both explicit and implicit task interactions. These graphs provide a foundation for downstream system-level optimizations, particularly coherence-aware task mapping and scheduling.
 
 <div align="center">
-  <img src="docs/construction_1.jpg" alt="workflow" width="350"/>
+  <img src="docs/construction_1.jpg" alt="workflow" width="600"/>
 </div>
 
 #How to use it
