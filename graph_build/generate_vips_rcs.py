@@ -12,7 +12,7 @@ def generate_rcs(num_tasks, num_cores, task_core_mapping, iteration):
         # Write the script line by line
         f.write("#!/bin/sh\n\n")
         f.write(f"# Optimized rcS script for task mapping - Iteration {iteration}\n\n")
-        f.write(f"export IM_CONCURRENCY=4 \n")    
+        f.write(f"export IM_CONCURRENCY=16 \n")    
         f.write("cd /parsec/install/bin\n\n")
         
         # Prepare the system
