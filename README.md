@@ -13,7 +13,7 @@ CoTAM is implemented and executed within the gem5 environment. Therefore, the en
 
 To run CoTAM, navigate to the graph_build directory and execute:
 
-python graph_build.py
+python co_refined_graph_vips.py
 
 The script can then be executed directly within the gem5 environment.
 
